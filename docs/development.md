@@ -27,14 +27,14 @@ Rules that bite:
 - **Map styles.** `node scripts/build-map-assets.mjs` reads sibling `disha-ios` and `me` checkouts. Rerun it when either style changes. `WORLD_VERSION` must match disha_ios `scripts/fetch-world-maps.sh`.
 - **Base path.** Anything that loads a file from `public/` goes through `publicPath()` in `src/lib/site.ts`.
 - **Explanations live in the docs.** Pages link to `/docs/...` instead of repeating what tags mean.
-- **Analytics.** Off unless `NEXT_PUBLIC_GA_ID` is set. Google Analytics loads only after "Accept all". Mark GA4's `sign_up` event as a key event.
+- **Analytics.** Off unless `NEXT_PUBLIC_GTM_ID` is set. Google Analytics loads through Google Tag Manager only after "Accept all". Events, GTM and GA4 setup: `docs/analytics.md`. Mark GA4's `sign_up` event as a key event.
 - **Waitlist.** Posts to the `hikaya-contact-form` Worker in website-2.0.
 
 ## Deploy
 
 `.github/workflows/deploy-site.yml` builds `site/` and deploys it to GitHub Pages on a push to `main` that touches `site/`, `trails/` or the workflow, on a `coverage-updated` dispatch from disha-tiles, and by hand. It copies `coverage.json` from the `coverage-data` branch, writes the route files, runs lint, test and build, and deploys. A push to `coverage-data` can't start the workflow, so disha-tiles sends the dispatch with its `DISHA_TRAILS_TOKEN`.
 
-Repo settings: **Pages** source is GitHub Actions. Optional variables: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_API_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_ALLOW_INDEXING`.
+Repo settings: **Pages** source is GitHub Actions. Optional variables: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_API_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_ALLOW_INDEXING`.
 
 ## Data files
 

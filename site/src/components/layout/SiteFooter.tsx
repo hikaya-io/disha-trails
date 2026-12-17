@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import Link from 'next/link'
 import { Container } from '@/components/Container'
 import { ManageCookies } from '@/components/consent/ManageCookies'
-import { GA_ID } from '@/lib/analytics'
+import { GTM_ID } from '@/lib/analytics'
 
 const links = [
   { href: '/trails/', label: 'trails' },
@@ -56,7 +56,7 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-            {GA_ID && (
+            {GTM_ID && (
               <li>
                 <ManageCookies className={`flex cursor-pointer items-center ${link}`} />
               </li>

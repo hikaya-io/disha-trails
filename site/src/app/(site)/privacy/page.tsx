@@ -1,6 +1,6 @@
 import { Container } from '@/components/Container'
 import { ManageCookies } from '@/components/consent/ManageCookies'
-import { GA_ID } from '@/lib/analytics'
+import { GTM_ID } from '@/lib/analytics'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata('/privacy/')
@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         <h1 className="!mt-0 text-4xl font-extrabold tracking-[-0.04em] text-ink sm:text-5xl">
           Privacy
         </h1>
-        {GA_ID ? (
+        {GTM_ID ? (
           <p>
             This site is published by Hikaya. It loads no ads. It runs Google Analytics only if you
             accept analytics cookies, and the only personal data it asks you for is the email
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           </p>
         )}
 
-        {GA_ID && (
+        {GTM_ID && (
           <>
             <h2 id="cookies">Cookies and analytics</h2>
             <p>

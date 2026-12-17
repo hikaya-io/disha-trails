@@ -3,7 +3,7 @@ import { DM_Sans, Red_Hat_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { Analytics } from '@/components/consent/Analytics'
 import { CookieBanner } from '@/components/consent/CookieBanner'
-import { GA_ID } from '@/lib/analytics'
+import { GTM_ID, REQUIRE_CONSENT } from '@/lib/analytics'
 import { ALLOW_INDEXING, getSiteUrl, SITE_NAME } from '@/lib/site'
 import './globals.css'
 
@@ -48,9 +48,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <ThemeProvider>{children}</ThemeProvider>
         {/* No measurement ID, no analytics: then there is nothing to ask consent for. */}
-        {GA_ID && (
+        {GTM_ID && (
           <>
-            <CookieBanner />
+            {REQUIRE_CONSENT && <CookieBanner />}
             <Analytics />
           </>
         )}

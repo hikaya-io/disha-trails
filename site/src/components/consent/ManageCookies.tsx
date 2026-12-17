@@ -1,5 +1,6 @@
 'use client'
 import { useRef, useState } from 'react'
+import { REQUIRE_CONSENT } from '@/lib/analytics'
 import { readConsent, saveConsent } from '@/lib/consent'
 import { choiceButton } from './CookieBanner'
 
@@ -21,7 +22,7 @@ export function ManageCookies({
   const [analytics, setAnalytics] = useState(false)
 
   const open = () => {
-    setAnalytics(readConsent()?.analytics ?? false)
+    setAnalytics(readConsent()?.analytics ?? !REQUIRE_CONSENT)
     dialog.current?.showModal()
   }
   const close = () => dialog.current?.close()
